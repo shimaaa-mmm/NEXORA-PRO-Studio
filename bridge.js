@@ -1,0 +1,2 @@
+const originalFetch=window.fetch.bind(window),workspace=new URLSearchParams(location.search).get('space')||localStorage.space;
+window.fetch=(url,opts)=>{if(url==='/api'&&opts?.method==='POST'){parent.document.querySelector('[data-a=logout]')?.click();return Promise.resolve(new Response('{}'))}if(typeof url==='string'&&url.startsWith('/api')){const u=new URL(url,location.origin);u.searchParams.set('space',workspace);return originalFetch(u,opts)}return originalFetch(url,opts)};

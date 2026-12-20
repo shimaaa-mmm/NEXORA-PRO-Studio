@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+node_modules/
+.DS_Store
+
+
+/legacy/
